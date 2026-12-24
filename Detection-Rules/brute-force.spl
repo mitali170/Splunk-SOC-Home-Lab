@@ -1,0 +1,4 @@
+index=soc_lab sourcetype="soc:auth_demo" result=failure
+| stats count AS failed_attempts BY src_ip username
+| where failed_attempts >= 3
+| sort - failed_attempts
