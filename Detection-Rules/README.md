@@ -1,8 +1,8 @@
-### \### Windows Privileged Logon Monitoring
+### \### Windows User Account Creation Detection
 
 ### 
 
-### \- \*\*Event ID:\*\* 4672
+### \- \*\*Event ID:\*\* 4720
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
@@ -10,13 +10,13 @@
 
 ### \- \*\*Sourcetype:\*\* WinEventLog:Security
 
-### \- \*\*Purpose:\*\* Monitor logon sessions assigned special privileges.
+### \- \*\*Purpose:\*\* Detect newly created Windows user accounts.
 
-### \- \*\*Detection Logic:\*\* Groups privileged logon events by host and account.
+### \- \*\*Detection Logic:\*\* Identifies account creation events and preserves raw event details.
 
-### \- \*\*Security Relevance:\*\* Helps identify and investigate privileged account activity.
+### \- \*\*Security Relevance:\*\* Helps investigate unauthorized account creation and potential persistence.
 
-### \- \*\*Limitation:\*\* Legitimate administrator and SYSTEM sessions also generate this event.
+### \- \*\*Testing:\*\* Successfully verified using a controlled local test account.
 
-### \- \*\*Testing:\*\* Pending validation.
+### \- \*\*Status:\*\* Event ingestion and SPL query validated.
 
