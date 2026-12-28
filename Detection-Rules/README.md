@@ -1,20 +1,34 @@
-### \### Windows Security Audit Log Cleared Detection
+### \### Windows PowerShell Script Block Logging
 
 ### 
 
-### \- \*\*Event ID:\*\* 1102
+### \- \*\*Event ID:\*\* 4104
+
+### \- \*\*Log Source:\*\* Microsoft-Windows-PowerShell/Operational
+
+### \- \*\*Index:\*\* soc\_lab
+
+### \- \*\*Purpose:\*\* Monitor PowerShell script block execution.
+
+### \- \*\*Security Relevance:\*\* Helps investigate suspicious PowerShell commands and script activity.
+
+### \- \*\*Testing:\*\* Successfully verified event ingestion in Splunk.
+
+### 
+
+### \### Windows Process Creation Monitoring
+
+### 
+
+### \- \*\*Event ID:\*\* 4688
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
 ### \- \*\*Index:\*\* soc\_lab
 
-### \- \*\*Sourcetype:\*\* WinEventLog:Security
+### \- \*\*Purpose:\*\* Monitor process creation on the Windows endpoint.
 
-### \- \*\*Purpose:\*\* Detect clearing of the Windows Security audit log.
+### \- \*\*Security Relevance:\*\* Helps investigate suspicious process execution and command-line activity.
 
-### \- \*\*Detection Logic:\*\* Identifies Event ID 1102 and preserves raw event details.
-
-### \- \*\*Security Relevance:\*\* Helps investigate attempts to remove security audit evidence.
-
-### \- \*\*Testing:\*\* Pending validation.
+### \- \*\*Testing:\*\* Successfully verified event ingestion in Splunk.
 
