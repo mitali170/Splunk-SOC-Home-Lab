@@ -1,8 +1,8 @@
-### \### Windows User Account Deletion Detection
+### \### Windows Account Lockout Detection
 
 ### 
 
-### \- \*\*Event ID:\*\* 4726
+### \- \*\*Event ID:\*\* 4740
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
@@ -10,11 +10,13 @@
 
 ### \- \*\*Sourcetype:\*\* WinEventLog:Security
 
-### \- \*\*Purpose:\*\* Monitor deletion of Windows user accounts.
+### \- \*\*Purpose:\*\* Monitor Windows user account lockout events.
 
-### \- \*\*Detection Logic:\*\* Identifies account deletion events and preserves raw event details.
+### \- \*\*Detection Logic:\*\* Identifies account lockout events and preserves raw event details.
 
-### \- \*\*Security Relevance:\*\* Helps investigate unauthorized account removal and suspicious identity changes.
+### \- \*\*Security Relevance:\*\* Helps investigate repeated authentication failures and potential brute-force activity.
 
-### \- \*\*Testing:\*\* Successfully verified using a temporary local test account.
+### \- \*\*Testing:\*\* SPL prepared; no Event ID 4740 observed during validation.
+
+### \- \*\*Status:\*\* Not yet triggered in the lab.
 

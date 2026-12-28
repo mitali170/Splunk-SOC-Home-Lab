@@ -1,0 +1,3 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4740
+| table _time host EventCode Account_Name Account_Domain Message _raw
+| sort - _time
