@@ -1,0 +1,10 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4625
+| eval attempted_account=mvindex(Account_Name,1)
+| eval source_ip=coalesce(IpAddress,"Unknown")
+| bin _time span=5m
+| stats count AS failed_attempts
+        values(Workstation_Name) AS workstation
+        values(source_ip) AS source_ips
+        BY _time host attempted_account
+| where failed_attempts >= 5
+| sort - failed_attempts

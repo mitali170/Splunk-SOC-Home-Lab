@@ -1,3 +1,5 @@
-cd "$HOME\Desktop\Splunk-SOC-Home-Lab"
-New-Item -ItemType File -Path ".\Detection-Rules\windows-failed-logon.spl" -Force
-notepad ".\Detection-Rules\windows-failed-logon.spl"
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4625
+| eval attempted_account=mvindex(Account_Name,1)
+| eval source_ip=coalesce(IpAddress,"Unknown")
+| table _time host attempted_account Workstation_Name source_ip Logon_Type Failure_Reason
+| sort - _time
