@@ -1,8 +1,8 @@
-### \### Windows Account Lockout Detection
+### \### Windows Security Audit Log Cleared Detection
 
 ### 
 
-### \- \*\*Event ID:\*\* 4740
+### \- \*\*Event ID:\*\* 1102
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
@@ -10,13 +10,13 @@
 
 ### \- \*\*Sourcetype:\*\* WinEventLog:Security
 
-### \- \*\*Purpose:\*\* Monitor Windows user account lockout events.
+### \- \*\*Purpose:\*\* Detect clearing of the Windows Security audit log.
 
-### \- \*\*Detection Logic:\*\* Identifies account lockout events and preserves raw event details.
+### \- \*\*Detection Logic:\*\* Identifies Event ID 1102 and preserves raw event details.
 
-### \- \*\*Security Relevance:\*\* Helps investigate repeated authentication failures and potential brute-force activity.
+### \- \*\*Security Relevance:\*\* Helps investigate attempts to remove security audit evidence.
 
-### \- \*\*Testing:\*\* SPL prepared; no Event ID 4740 observed during validation.
+### \- \*\*Testing:\*\* SPL query validated; no Event ID 1102 observed in the lab.
 
-### \- \*\*Status:\*\* Not yet triggered in the lab.
+### \- \*\*Status:\*\* Monitoring rule prepared; event not yet triggered.
 
