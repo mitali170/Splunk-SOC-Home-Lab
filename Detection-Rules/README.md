@@ -1,8 +1,8 @@
-### \### Windows User Account Creation Detection
+### \### Windows Security Group Membership Change Detection
 
 ### 
 
-### \- \*\*Event ID:\*\* 4720
+### \- \*\*Event ID:\*\* 4732
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
@@ -10,13 +10,11 @@
 
 ### \- \*\*Sourcetype:\*\* WinEventLog:Security
 
-### \- \*\*Purpose:\*\* Detect newly created Windows user accounts.
+### \- \*\*Purpose:\*\* Monitor additions to security-enabled local groups.
 
-### \- \*\*Detection Logic:\*\* Identifies account creation events and preserves raw event details.
+### \- \*\*Detection Logic:\*\* Extracts member and group identifiers from Event ID 4732.
 
-### \- \*\*Security Relevance:\*\* Helps investigate unauthorized account creation and potential persistence.
+### \- \*\*Security Relevance:\*\* Helps investigate unauthorized group membership changes and privilege escalation.
 
-### \- \*\*Testing:\*\* Successfully verified using a controlled local test account.
-
-### \- \*\*Status:\*\* Event ingestion and SPL query validated.
+### \- \*\*Testing:\*\* Successfully verified using a temporary local security group.
 

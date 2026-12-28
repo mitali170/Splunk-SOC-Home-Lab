@@ -1,0 +1,6 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4732
+| rex field=_raw "Member:\s+Security ID:\s+(?<member_sid>[^\r\n]+)"
+| rex field=_raw "Group:\s+Security ID:\s+(?<group_sid>[^\r\n]+)"
+| rex field=_raw "Group:\s+Account Name:\s+(?<group_name>[^\r\n]+)"
+| table _time host member_sid group_sid group_name Message
+| sort - _time
