@@ -1,19 +1,22 @@
-### Windows Failed Logon Detection
+### \### Windows Privileged Logon Monitoring
 
-- **Event ID:** 4625
-- **Log Source:** Windows Security Event Log
-- **Index:** soc_lab
-- **Sourcetype:** WinEventLog:Security
-- **Purpose:** Identify individual failed Windows authentication attempts.
-- **Testing:** Successfully verified using a controlled failed-logon event.
+### 
 
-### Windows Brute-Force Detection
+### \- \*\*Event ID:\*\* 4672
 
-- **Event ID:** 4625
-- **Log Source:** Windows Security Event Log
-- **Index:** soc_lab
-- **Sourcetype:** WinEventLog:Security
-- **Threshold:** 5 failed attempts within a 5-minute fixed bucket.
-- **Grouping:** Host and attempted username.
-- **Purpose:** Identify repeated failed authentication attempts.
-- **Testing:** SPL validated; threshold alert not yet triggered.
+### \- \*\*Log Source:\*\* Windows Security Event Log
+
+### \- \*\*Index:\*\* soc\_lab
+
+### \- \*\*Sourcetype:\*\* WinEventLog:Security
+
+### \- \*\*Purpose:\*\* Monitor logon sessions assigned special privileges.
+
+### \- \*\*Detection Logic:\*\* Groups privileged logon events by host and account.
+
+### \- \*\*Security Relevance:\*\* Helps identify and investigate privileged account activity.
+
+### \- \*\*Limitation:\*\* Legitimate administrator and SYSTEM sessions also generate this event.
+
+### \- \*\*Testing:\*\* Pending validation.
+
