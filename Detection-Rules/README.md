@@ -1,29 +1,31 @@
-## Detection 2: Linux SSH Brute-Force Detection
+## Detection 3: Linux Suspicious Process Execution Monitoring
 
-**Objective:** Identify repeated failed SSH authentication attempts that may indicate brute-force activity.
+**Objective:** Monitor selected process executions that may be relevant during security investigations.
 
-**Log Source:** `/var/log/auth.log`
+**Log Source:** `/var/log/audit/audit.log`
 
 **Splunk Index:** `soc_lab`
 
-**Sourcetype:** `linux:ssh:auth`
+**Sourcetype:** `linux:audit`
+
+**Audit Rule Key:** `soc_process_exec`
+
+**Monitored System Call:** `execve`
 
 **Detection Logic:**
-- Search for SSH events containing `Failed password`.
-- Extract the attempted username and source IP.
-- Count failed attempts by source IP and username.
-- Generate detection results when failed attempts reach or exceed 5.
+- Search Linux Audit events for selected process names.
+- Extract process name, executable path and audit user.
+- Identify executions of curl and wget.
+- Summarize matching events by process and user.
 
 **Test Scenario:**
-- Generated controlled failed SSH login attempts against the lab Ubuntu VM.
-- Target username: `invaliduser`
-- Source IP: `10.0.2.2`
-- Observed failed attempts: 31
+- Executed `curl --version` and `wget --version` on the Ubuntu SOC lab VM.
+- Audit user: `yatin`
+- Observed process names: `curl`, `wget`
+- Observed executable paths: `/usr/bin/curl`, `/usr/bin/wget`
 
-**Result:** Successful. Splunk identified 31 failed authentication attempts from the same source IP against the same username.
+**Result:** Successful. Splunk identified both process names and their executable paths.
 
-**Detection Threshold:** 5 failed attempts.
+**Classification:** Linux Process Monitoring / Suspicious Activity Investigation.
 
-**Classification:** Authentication / Potential Brute-Force Activity.
-
-**Note:** This was a controlled lab simulation, not a real-world attack.
+**Note:** curl and wget are legitimate utilities. Their execution alone does not establish malicious activity. This is a monitoring demonstration using controlled commands.

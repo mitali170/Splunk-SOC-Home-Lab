@@ -1,0 +1,7 @@
+index=soc_lab sourcetype="linux:audit" "curl" OR "wget"
+| rex field=_raw "comm=\"(?<process_name>[^\"]+)\""
+| rex field=_raw "exe=\"(?<executable>[^\"]+)\""
+| rex field=_raw "AUID=\"(?<audit_user>[^\"]+)\""
+| where isnotnull(process_name)
+| stats count AS execution_count values(executable) AS executable BY process_name audit_user
+| sort - execution_count
