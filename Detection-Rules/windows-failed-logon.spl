@@ -1,0 +1,3 @@
+cd "$HOME\Desktop\Splunk-SOC-Home-Lab"
+New-Item -ItemType File -Path ".\Detection-Rules\windows-failed-logon.spl" -Force
+notepad ".\Detection-Rules\windows-failed-logon.spl"
