@@ -16,7 +16,5 @@
 
 ### \- \*\*Security Relevance:\*\* Helps investigate attempts to remove security audit evidence.
 
-### \- \*\*Testing:\*\* SPL query validated; no Event ID 1102 observed in the lab.
-
-### \- \*\*Status:\*\* Monitoring rule prepared; event not yet triggered.
+### \- \*\*Testing:\*\* Pending validation.
 
