@@ -1,50 +1,29 @@
-\# Splunk Detection Rules
+## Detection 2: Linux SSH Brute-Force Detection
 
+**Objective:** Identify repeated failed SSH authentication attempts that may indicate brute-force activity.
 
+**Log Source:** `/var/log/auth.log`
 
-\## 1. Brute-Force Authentication Detection
+**Splunk Index:** `soc_lab`
 
+**Sourcetype:** `linux:ssh:auth`
 
+**Detection Logic:**
+- Search for SSH events containing `Failed password`.
+- Extract the attempted username and source IP.
+- Count failed attempts by source IP and username.
+- Generate detection results when failed attempts reach or exceed 5.
 
-\*\*Objective:\*\* Identify repeated failed authentication attempts.
+**Test Scenario:**
+- Generated controlled failed SSH login attempts against the lab Ubuntu VM.
+- Target username: `invaliduser`
+- Source IP: `10.0.2.2`
+- Observed failed attempts: 31
 
+**Result:** Successful. Splunk identified 31 failed authentication attempts from the same source IP against the same username.
 
+**Detection Threshold:** 5 failed attempts.
 
-\*\*Data Source:\*\* Synthetic authentication logs.
+**Classification:** Authentication / Potential Brute-Force Activity.
 
-
-
-\*\*Index:\*\* `soc\_lab`
-
-
-
-\*\*Sourcetype:\*\* `soc:auth\_demo`
-
-
-
-\*\*Detection Logic:\*\*
-
-\- Filter failed authentication events.
-
-\- Group events by source IP and username.
-
-\- Count failed attempts.
-
-\- Flag activity with three or more failures.
-
-
-
-\*\*Threshold:\*\* 3 failed attempts.
-
-
-
-\*\*Test Result:\*\* Successfully detected 3 failed attempts from 192.0.2.10 targeting username alice.
-
-
-
-\*\*Status:\*\* Tested successfully.
-
-
-
-\*\*Note:\*\* This detection was validated using synthetic lab events.
-
+**Note:** This was a controlled lab simulation, not a real-world attack.
