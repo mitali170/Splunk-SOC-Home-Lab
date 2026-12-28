@@ -1,8 +1,8 @@
-### \### Windows Security Group Membership Change Detection
+### \### Windows User Account Deletion Detection
 
 ### 
 
-### \- \*\*Event ID:\*\* 4732
+### \- \*\*Event ID:\*\* 4726
 
 ### \- \*\*Log Source:\*\* Windows Security Event Log
 
@@ -10,11 +10,11 @@
 
 ### \- \*\*Sourcetype:\*\* WinEventLog:Security
 
-### \- \*\*Purpose:\*\* Monitor additions to security-enabled local groups.
+### \- \*\*Purpose:\*\* Monitor deletion of Windows user accounts.
 
-### \- \*\*Detection Logic:\*\* Extracts member and group identifiers from Event ID 4732.
+### \- \*\*Detection Logic:\*\* Identifies account deletion events and preserves raw event details.
 
-### \- \*\*Security Relevance:\*\* Helps investigate unauthorized group membership changes and privilege escalation.
+### \- \*\*Security Relevance:\*\* Helps investigate unauthorized account removal and suspicious identity changes.
 
-### \- \*\*Testing:\*\* Successfully verified using a temporary local security group.
+### \- \*\*Testing:\*\* Successfully verified using a temporary local test account.
 
