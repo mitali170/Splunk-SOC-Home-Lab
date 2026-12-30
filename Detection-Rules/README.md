@@ -19,3 +19,15 @@
 - **SPL File:** `linux-suspicious-process-execution.spl`
 - **Security relevance:** Helps investigate potentially suspicious command-line network activity.
 - **Note:** URL-based execution is an investigation signal, not proof of malicious activity.
+
+### 24. Windows PowerShell Download Activity
+
+- **Source:** Windows PowerShell Operational Logs
+- **Event ID:** 4104
+- **Processes Monitored:** PowerShell download-related commands
+- **Purpose:** Identifies script blocks containing DownloadString, DownloadFile, Invoke-WebRequest, Invoke-RestMethod and Start-BitsTransfer.
+- **Fields:** Timestamp, host, event ID, activity type and script content.
+- **Status:** Successfully validated with one matching Event ID 4104.
+- **SPL File:** `windows-powershell-download-activity.spl`
+- **Security relevance:** Helps investigate potentially suspicious PowerShell download activity.
+- **Note:** Keyword matches do not establish that a network request or download succeeded.
