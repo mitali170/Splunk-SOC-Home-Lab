@@ -1,0 +1,8 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4688
+| eval process=lower(New_Process_Name)
+| where match(process,"(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32)\.exe$")
+| stats count AS execution_count
+        values(Creator_Process_Name) AS parent_processes
+        values(Process_Command_Line) AS command_lines
+        BY host process
+| sort - execution_count

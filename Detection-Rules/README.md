@@ -1,34 +1,18 @@
-### \### Windows PowerShell Script Block Logging
+### \### 13. Windows Suspicious Process Execution
 
 ### 
 
-### \- \*\*Event ID:\*\* 4104
-
-### \- \*\*Log Source:\*\* Microsoft-Windows-PowerShell/Operational
-
-### \- \*\*Index:\*\* soc\_lab
-
-### \- \*\*Purpose:\*\* Monitor PowerShell script block execution.
-
-### \- \*\*Security Relevance:\*\* Helps investigate suspicious PowerShell commands and script activity.
-
-### \- \*\*Testing:\*\* Successfully verified event ingestion in Splunk.
-
-### 
-
-### \### Windows Process Creation Monitoring
-
-### 
+### \- \*\*Source:\*\* Windows Security Event Log
 
 ### \- \*\*Event ID:\*\* 4688
 
-### \- \*\*Log Source:\*\* Windows Security Event Log
+### \- \*\*Purpose:\*\* Identifies execution of commonly abused Windows utilities, including PowerShell, CMD, MSHTA, and Regsvr32.
 
-### \- \*\*Index:\*\* soc\_lab
+### \- \*\*Fields:\*\* Host, process path, execution count, parent process, and command line.
 
-### \- \*\*Purpose:\*\* Monitor process creation on the Windows endpoint.
+### \- \*\*Status:\*\* Tested successfully in the lab.
 
-### \- \*\*Security Relevance:\*\* Helps investigate suspicious process execution and command-line activity.
+### \- \*\*Note:\*\* These utilities can be legitimate. Investigate their parent process and command-line arguments before classifying activity as suspicious.
 
-### \- \*\*Testing:\*\* Successfully verified event ingestion in Splunk.
+### \- \*\*SPL File:\*\* `windows-suspicious-process-execution.spl`
 
