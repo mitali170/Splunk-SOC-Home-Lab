@@ -1,7 +1,12 @@
-index=soc_lab sourcetype="linux:audit" "curl" OR "wget"
-| rex field=_raw "comm=\"(?<process_name>[^\"]+)\""
-| rex field=_raw "exe=\"(?<executable>[^\"]+)\""
-| rex field=_raw "AUID=\"(?<audit_user>[^\"]+)\""
-| where isnotnull(process_name)
-| stats count AS execution_count values(executable) AS executable BY process_name audit_user
+index=soc_lab sourcetype="linux:audit" type=EXECVE
+| rex field=_raw "a0=\"(?<process_name>[^\"]+)\""
+| rex field=_raw "a1=\"(?<arg1>[^\"]+)\""
+| rex field=_raw "a2=\"(?<arg2>[^\"]+)\""
+| rex field=_raw "a3=\"(?<arg3>[^\"]+)\""
+| eval command_arguments=lower(coalesce(arg1,"")." ".coalesce(arg2,"")." ".coalesce(arg3,""))
+| where process_name="curl" OR process_name="wget"
+| where match(command_arguments,"https?://")
+| stats count AS execution_count
+        values(command_arguments) AS command_arguments
+        BY host process_name
 | sort - execution_count
