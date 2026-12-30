@@ -1,18 +1,9 @@
-### \### 13. Windows Suspicious Process Execution
+### 14. Windows Suspicious PowerShell Activity
 
-### 
-
-### \- \*\*Source:\*\* Windows Security Event Log
-
-### \- \*\*Event ID:\*\* 4688
-
-### \- \*\*Purpose:\*\* Identifies execution of commonly abused Windows utilities, including PowerShell, CMD, MSHTA, and Regsvr32.
-
-### \- \*\*Fields:\*\* Host, process path, execution count, parent process, and command line.
-
-### \- \*\*Status:\*\* Tested successfully in the lab.
-
-### \- \*\*Note:\*\* These utilities can be legitimate. Investigate their parent process and command-line arguments before classifying activity as suspicious.
-
-### \- \*\*SPL File:\*\* `windows-suspicious-process-execution.spl`
-
+- **Source:** Windows PowerShell Operational Log
+- **Event ID:** 4104
+- **Purpose:** Identifies potentially suspicious PowerShell script patterns.
+- **Detection patterns:** EncodedCommand, FromBase64String, DownloadString, Invoke-WebRequest, Start-BitsTransfer, ExecutionPolicy Bypass, WindowStyle Hidden, and Invoke-Expression.
+- **Status:** Successfully tested using three controlled test events.
+- **SPL File:** `windows-suspicious-powershell-activity.spl`
+- **Note:** Keyword matches are investigation leads, not proof of malicious activity.

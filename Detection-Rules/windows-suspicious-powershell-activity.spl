@@ -1,0 +1,6 @@
+index=soc_lab sourcetype="WinEventLog:Microsoft-Windows-PowerShell/Operational" EventCode=4104
+| eval script_content=if(len(trim(ScriptBlockText))>0,ScriptBlockText,Message)
+| eval script_lower=lower(script_content)
+| where match(script_lower,"(encodedcommand|frombase64string|downloadstring|invoke-webrequest|start-bitstransfer|executionpolicy\s+bypass|windowstyle\s+hidden|invoke-expression)")
+| table _time host EventCode script_content
+| sort - _time
