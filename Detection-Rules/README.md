@@ -1,9 +1,9 @@
-### 15. Windows PowerShell Download Activity
+### 16. Windows Suspicious Process Command-Line Detection
 
-- **Source:** Windows PowerShell Operational Log
-- **Event ID:** 4104
-- **Purpose:** Identifies PowerShell script blocks containing common download-related commands and URL patterns.
-- **Detection patterns:** DownloadString, DownloadFile, Invoke-WebRequest, Invoke-RestMethod, Start-BitsTransfer, WebClient, HTTP and HTTPS URLs.
-- **Status:** Tested successfully; one controlled Invoke-WebRequest keyword event matched.
-- **SPL File:** `windows-powershell-download-activity.spl`
-- **Note:** A matching keyword does not prove that a download occurred or that the activity was malicious.
+- **Source:** Windows Security Event Log
+- **Event ID:** 4688
+- **Purpose:** Identifies potentially suspicious command-line arguments during process creation.
+- **Detection patterns:** EncodedCommand, FromBase64String, ExecutionPolicy Bypass, WindowStyle Hidden, VSSAdmin deletion and Wevtutil clearing commands.
+- **Status:** Successfully tested with 19 matching events.
+- **SPL File:** `windows-suspicious-command-line.spl`
+- **Note:** Investigate parent processes and command-line context. Legitimate administrative and security software can produce matches.

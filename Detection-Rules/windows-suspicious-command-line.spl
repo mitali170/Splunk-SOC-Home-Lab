@@ -1,0 +1,5 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4688
+| eval command_line=lower(coalesce(Process_Command_Line,""))
+| where match(command_line,"(encodedcommand|frombase64string|executionpolicy\s+bypass|windowstyle\s+hidden|vssadmin\s+delete|wevtutil\s+cl)")
+| table _time host New_Process_Name Creator_Process_Name Process_Command_Line
+| sort - _time
