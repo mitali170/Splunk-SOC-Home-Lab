@@ -1,9 +1,9 @@
-### 16. Windows Suspicious Process Command-Line Detection
+### 19. Windows Audit Policy Changes
 
 - **Source:** Windows Security Event Log
-- **Event ID:** 4688
-- **Purpose:** Identifies potentially suspicious command-line arguments during process creation.
-- **Detection patterns:** EncodedCommand, FromBase64String, ExecutionPolicy Bypass, WindowStyle Hidden, VSSAdmin deletion and Wevtutil clearing commands.
-- **Status:** Successfully tested with 19 matching events.
-- **SPL File:** `windows-suspicious-command-line.spl`
-- **Note:** Investigate parent processes and command-line context. Legitimate administrative and security software can produce matches.
+- **Event ID:** 4719
+- **Purpose:** Detects changes to Windows system audit policy.
+- **Fields:** Timestamp, host, account, domain and event message.
+- **Status:** Successfully validated with one actual event.
+- **SPL File:** `windows-audit-policy-change.spl`
+- **Security relevance:** Unauthorized audit policy changes may reduce security monitoring and visibility.
