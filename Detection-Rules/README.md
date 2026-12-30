@@ -31,3 +31,14 @@
 - **SPL File:** `windows-powershell-download-activity.spl`
 - **Security relevance:** Helps investigate potentially suspicious PowerShell download activity.
 - **Note:** Keyword matches do not establish that a network request or download succeeded.
+
+### 25. Windows Suspicious Command-Line Activity
+
+- **Source:** Windows Security Event Log
+- **Event ID:** 4688
+- **Purpose:** Identifies suspicious command-line indicators, including encoded PowerShell commands, execution-policy bypass, hidden windows, shadow copy deletion and event log clearing.
+- **Fields:** Timestamp, host, process name, parent process, detection reason and command line.
+- **Status:** Successfully validated with 23 matching events.
+- **SPL File:** `windows-suspicious-command-line.spl`
+- **Security relevance:** Helps investigate suspicious process execution and potentially malicious command-line activity.
+- **Note:** Keyword matches are investigation indicators and do not independently confirm malicious activity.

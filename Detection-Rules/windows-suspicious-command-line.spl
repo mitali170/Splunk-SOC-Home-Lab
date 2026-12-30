@@ -1,5 +1,13 @@
 index=soc_lab sourcetype="WinEventLog:Security" EventCode=4688
 | eval command_line=lower(coalesce(Process_Command_Line,""))
-| where match(command_line,"(encodedcommand|frombase64string|executionpolicy\s+bypass|windowstyle\s+hidden|vssadmin\s+delete|wevtutil\s+cl)")
-| table _time host New_Process_Name Creator_Process_Name Process_Command_Line
+| where match(command_line,"(-enc(odedcommand)?(\s|$)|frombase64string|(-ep|executionpolicy)\s+bypass|(-w|windowstyle)\s+hidden|vssadmin\s+delete\s+shadows|wevtutil\s+(cl|clear-log))")
+| eval detection_reason=case(
+    match(command_line,"-enc(odedcommand)?(\s|$)|frombase64string"),"Encoded or Base64-related command",
+    match(command_line,"(-ep|executionpolicy)\s+bypass"),"PowerShell execution policy bypass",
+    match(command_line,"(-w|windowstyle)\s+hidden"),"Hidden window execution",
+    match(command_line,"vssadmin\s+delete\s+shadows"),"Volume Shadow Copy deletion command",
+    match(command_line,"wevtutil\s+(cl|clear-log)"),"Windows event log clearing command",
+    1=1,"Other suspicious command"
+)
+| table _time host New_Process_Name Creator_Process_Name detection_reason Process_Command_Line
 | sort - _time
