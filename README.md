@@ -133,33 +133,26 @@ See the [Incident Reports](Incident-Reports/README.md) directory for investigati
 
 ```text
 Splunk-SOC-Home-Lab/
-â”‚
-â”œâ”€â”€ Architecture/
-â”‚   â””â”€â”€ architecture.md
-â”‚
-â”œâ”€â”€ Configuration/
-â”‚   â”œâ”€â”€ index-configuration.md
-â”‚   â””â”€â”€ inputs.conf
-â”‚
-â”œâ”€â”€ Detection-Rules/
-â”‚   â”œâ”€â”€ Linux detection rules
-â”‚   â”œâ”€â”€ Windows detection rules
-â”‚   â””â”€â”€ README.md
-â”‚
-â”œâ”€â”€ Incident-Reports/
-â”‚   â”œâ”€â”€ IR-001-Windows-Failed-Logon.md
-â”‚   â”œâ”€â”€ IR-002-Suspicious-PowerShell-Activity.md
-â”‚   â”œâ”€â”€ IR-003-Windows-Group-Membership-Change.md
-â”‚   â””â”€â”€ README.md
-â”‚
-â”œâ”€â”€ Installation/
-â”‚   â””â”€â”€ installation-guide.md
-â”‚
-â”œâ”€â”€ Screenshots/
-â”‚   â””â”€â”€ Dashboard/
-â”‚
-â””â”€â”€ README.md
-```
+|-- Architecture/
+|   `-- architecture.md
+|-- Configuration/
+|   |-- index-configuration.md
+|   `-- inputs.conf
+|-- Detection-Rules/
+|   |-- 20 SPL detection files
+|   `-- README.md
+|-- Incident-Reports/
+|   |-- IR-001-Windows-Failed-Logon.md
+|   |-- IR-002-Suspicious-PowerShell-Activity.md
+|   |-- IR-003-Windows-Group-Membership-Change.md
+|   `-- README.md
+|-- Installation/
+|   `-- installation-guide.md
+|-- Screenshots/
+|   `-- Dashboard/
+|       |-- SOC-Dashboard-Overview.png
+|       `-- SOC-Dashboard-Alerts.png
+`-- README.md```
 
 ## Installation and Setup
 

@@ -1,8 +1,8 @@
-\# Splunk SOC Home Lab – Installation Guide
+# Splunk SOC Home Lab – Installation Guide
 
 
 
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
@@ -14,11 +14,11 @@ The lab collects and analyzes Linux and Windows security telemetry using Splunk.
 
 
 
-\## 2. Lab Architecture
+## 2. Lab Architecture
 
 
 
-\### Components
+### Components
 
 
 
@@ -38,11 +38,11 @@ The lab collects and analyzes Linux and Windows security telemetry using Splunk.
 
 | Windows Log Collector | Splunk Universal Forwarder |
 
-| Splunk Index | soc\_lab |
+| Splunk Index | soc_lab |
 
 
 
-\### Network Configuration
+### Network Configuration
 
 
 
@@ -62,29 +62,29 @@ VirtualBox NAT port forwarding:
 
 
 
-\## 3. Ubuntu Server Preparation
+## 3. Ubuntu Server Preparation
 
 
 
-1\. Create an Ubuntu Server virtual machine in VirtualBox.
+1. Create an Ubuntu Server virtual machine in VirtualBox.
 
-2\. Configure approximately 3 GB RAM and 2 CPUs.
+2. Configure approximately 3 GB RAM and 2 CPUs.
 
-3\. Install Ubuntu Server.
+3. Install Ubuntu Server.
 
-4\. Update the operating system:
+4. Update the operating system:
 
 
 
 ```bash
 
-sudo apt update \&\& sudo apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 
 ```
 
 
 
-5\. Install required utilities:
+5. Install required utilities:
 
 
 
@@ -96,7 +96,7 @@ sudo apt install openssh-server rsyslog auditd -y
 
 
 
-6\. Verify services:
+6. Verify services:
 
 
 
@@ -112,17 +112,17 @@ sudo systemctl status auditd
 
 
 
-\## 4. Splunk Enterprise Installation
+## 4. Splunk Enterprise Installation
 
 
 
-1\. Download the Splunk Enterprise Linux package from the official Splunk website.
+1. Download the Splunk Enterprise Linux package from the official Splunk website.
 
-2\. Transfer the package to the Ubuntu virtual machine.
+2. Transfer the package to the Ubuntu virtual machine.
 
-3\. Install Splunk Enterprise according to the official installation instructions.
+3. Install Splunk Enterprise according to the official installation instructions.
 
-4\. Configure Splunk to run under a dedicated non-root account.
+4. Configure Splunk to run under a dedicated non-root account.
 
 
 
@@ -174,35 +174,35 @@ http://127.0.0.1:8000
 
 
 
-\## 5. Configure the Splunk Index
+## 5. Configure the Splunk Index
 
 
 
-1\. Log in to Splunk Web.
+1. Log in to Splunk Web.
 
-2\. Navigate to Settings → Indexes.
+2. Navigate to Settings → Indexes.
 
-3\. Create an index named:
+3. Create an index named:
 
 
 
 ```text
 
-soc\_lab
+soc_lab
 
 ```
 
 
 
-4\. Save the configuration.
+4. Save the configuration.
 
 
 
-\## 6. Linux Security Telemetry
+## 6. Linux Security Telemetry
 
 
 
-\### Authentication Logs
+### Authentication Logs
 
 
 
@@ -218,7 +218,7 @@ Linux authentication logs are collected from:
 
 
 
-\### Audit Logs
+### Audit Logs
 
 
 
@@ -234,7 +234,7 @@ Linux Audit telemetry is collected from:
 
 
 
-\### Process Execution Auditing
+### Process Execution Auditing
 
 
 
@@ -246,7 +246,7 @@ Create an audit rule:
 
 sudo tee /etc/audit/rules.d/50-soc-process.rules <<'EOF'
 
-\-a always,exit -F arch=b64 -S execve -F auid=1000 -k soc\_process\_exec
+-a always,exit -F arch=b64 -S execve -F auid=1000 -k soc_process_exec
 
 EOF
 
@@ -284,13 +284,13 @@ Example audit search:
 
 ```bash
 
-sudo ausearch -k soc\_process\_exec -i
+sudo ausearch -k soc_process_exec -i
 
 ```
 
 
 
-\### Synthetic Authentication Data
+### Synthetic Authentication Data
 
 
 
@@ -300,7 +300,7 @@ The lab also uses a synthetic authentication log:
 
 ```text
 
-/var/log/soc-lab/auth\_demo.log
+/var/log/soc-lab/auth_demo.log
 
 ```
 
@@ -312,23 +312,23 @@ Its Splunk input configuration is maintained in:
 
 ```text
 
-/opt/splunk/etc/apps/soc\_lab\_inputs/local/inputs.conf
+/opt/splunk/etc/apps/soc_lab_inputs/local/inputs.conf
 
 ```
 
 
 
-\## 7. Configure Splunk Receiving
+## 7. Configure Splunk Receiving
 
 
 
-1\. Open Splunk Web.
+1. Open Splunk Web.
 
-2\. Navigate to Settings → Forwarding and receiving.
+2. Navigate to Settings → Forwarding and receiving.
 
-3\. Select Configure receiving.
+3. Select Configure receiving.
 
-4\. Create a receiving port:
+4. Create a receiving port:
 
 
 
@@ -340,7 +340,7 @@ Its Splunk input configuration is maintained in:
 
 
 
-5\. Confirm that Splunk is listening:
+5. Confirm that Splunk is listening:
 
 
 
@@ -352,15 +352,15 @@ sudo ss -lntp | grep 9997
 
 
 
-\## 8. Windows Universal Forwarder Installation
+## 8. Windows Universal Forwarder Installation
 
 
 
-1\. Download Splunk Universal Forwarder for Windows.
+1. Download Splunk Universal Forwarder for Windows.
 
-2\. Install it on the Windows endpoint.
+2. Install it on the Windows endpoint.
 
-3\. Configure the forwarder to send data to the Splunk receiver.
+3. Configure the forwarder to send data to the Splunk receiver.
 
 
 
@@ -370,19 +370,19 @@ The forwarder output configuration is:
 
 ```ini
 
-\[tcpout]
+[tcpout]
 
 defaultGroup = default-autolb-group
 
 
 
-\[tcpout:default-autolb-group]
+[tcpout:default-autolb-group]
 
 server = 127.0.0.1:9997
 
 
 
-\[tcpout-server://127.0.0.1:9997]
+[tcpout-server://127.0.0.1:9997]
 
 ```
 
@@ -406,33 +406,33 @@ Example Windows Security input:
 
 ```ini
 
-\[WinEventLog://Security]
+[WinEventLog://Security]
 
 disabled = 0
 
-index = soc\_lab
+index = soc_lab
 
-current\_only = 1
-
-
-
-\[WinEventLog://System]
-
-disabled = 0
-
-index = soc\_lab
-
-current\_only = 1
+current_only = 1
 
 
 
-\[WinEventLog://Microsoft-Windows-PowerShell/Operational]
+[WinEventLog://System]
 
 disabled = 0
 
-index = soc\_lab
+index = soc_lab
 
-current\_only = 1
+current_only = 1
+
+
+
+[WinEventLog://Microsoft-Windows-PowerShell/Operational]
+
+disabled = 0
+
+index = soc_lab
+
+current_only = 1
 
 ```
 
@@ -450,11 +450,11 @@ Restart-Service SplunkForwarder
 
 
 
-\## 9. Enable Additional Windows Auditing
+## 9. Enable Additional Windows Auditing
 
 
 
-\### PowerShell Script Block Logging
+### PowerShell Script Block Logging
 
 
 
@@ -470,21 +470,21 @@ New-Item -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\Scrip
 
 New-ItemProperty `
 
-\-Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging" `
+-Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging" `
 
-\-Name "EnableScriptBlockLogging" `
+-Name "EnableScriptBlockLogging" `
 
-\-Value 1 `
+-Value 1 `
 
-\-PropertyType DWord `
+-PropertyType DWord `
 
-\-Force
+-Force
 
 ```
 
 
 
-\### Process Creation Auditing
+### Process Creation Auditing
 
 
 
@@ -508,21 +508,21 @@ Enable command-line inclusion:
 
 New-ItemProperty `
 
-\-Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit" `
+-Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit" `
 
-\-Name "ProcessCreationIncludeCmdLine\_Enabled" `
+-Name "ProcessCreationIncludeCmdLine_Enabled" `
 
-\-Value 1 `
+-Value 1 `
 
-\-PropertyType DWord `
+-PropertyType DWord `
 
-\-Force
+-Force
 
 ```
 
 
 
-\## 10. Verify Data Ingestion
+## 10. Verify Data Ingestion
 
 
 
@@ -530,71 +530,71 @@ In Splunk Search, run:
 
 
 
-\### Linux Authentication
+### Linux Authentication
 
 
 
 ```spl
 
-index=soc\_lab sourcetype="linux:ssh:auth"
+index=soc_lab sourcetype="linux:ssh:auth"
 
 ```
 
 
 
-\### Linux Audit
+### Linux Audit
 
 
 
 ```spl
 
-index=soc\_lab sourcetype="linux:audit"
+index=soc_lab sourcetype="linux:audit"
 
 ```
 
 
 
-\### Windows Security
+### Windows Security
 
 
 
 ```spl
 
-index=soc\_lab sourcetype="WinEventLog:Security"
+index=soc_lab sourcetype="WinEventLog:Security"
 
 ```
 
 
 
-\### Windows PowerShell
+### Windows PowerShell
 
 
 
 ```spl
 
-index=soc\_lab sourcetype="WinEventLog:Microsoft-Windows-PowerShell/Operational"
+index=soc_lab sourcetype="WinEventLog:Microsoft-Windows-PowerShell/Operational"
 
 ```
 
 
 
-\### Windows Process Creation
+### Windows Process Creation
 
 
 
 ```spl
 
-index=soc\_lab sourcetype="WinEventLog:Security" EventCode=4688
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4688
 
 ```
 
 
 
-\## 11. Troubleshooting
+## 11. Troubleshooting
 
 
 
-\### Splunk service status
+### Splunk service status
 
 
 
@@ -606,7 +606,7 @@ sudo -u splunk /opt/splunk/bin/splunk status
 
 
 
-\### Check receiving port
+### Check receiving port
 
 
 
@@ -618,7 +618,7 @@ sudo ss -lntp | grep 9997
 
 
 
-\### Windows forwarder service
+### Windows forwarder service
 
 
 
@@ -630,7 +630,7 @@ Get-Service SplunkForwarder
 
 
 
-\### Check Windows connectivity
+### Check Windows connectivity
 
 
 
@@ -642,41 +642,41 @@ Test-NetConnection 127.0.0.1 -Port 9997
 
 
 
-\### Inspect effective Windows input configuration
+### Inspect effective Windows input configuration
 
 
 
 ```powershell
 
-\& "C:\\Program Files\\SplunkUniversalForwarder\\bin\\splunk.exe" btool inputs list --debug
+& "C:\\Program Files\\SplunkUniversalForwarder\\bin\\splunk.exe" btool inputs list --debug
 
 ```
 
 
 
-\## 12. Security and Lab Limitations
+## 12. Security and Lab Limitations
 
 
 
-\- This project is designed for controlled lab and educational use.
+- This project is designed for controlled lab and educational use.
 
-\- Test events are generated only on lab systems.
+- Test events are generated only on lab systems.
 
-\- Some detection rules have been prepared but have not produced matching events.
+- Some detection rules have been prepared but have not produced matching events.
 
-\- Keyword-based detections require analyst investigation and do not independently prove malicious activity.
+- Keyword-based detections require analyst investigation and do not independently prove malicious activity.
 
-\- The lab uses a local VirtualBox NAT configuration and is not intended as a production deployment.
-
-
-
-\## 13. Official References
+- The lab uses a local VirtualBox NAT configuration and is not intended as a production deployment.
 
 
 
-\- Splunk Enterprise Documentation: https://docs.splunk.com/Documentation/Splunk
+## 13. Official References
 
-\- Splunk Universal Forwarder Documentation: https://docs.splunk.com/Documentation/Forwarder
 
-\- Linux Audit Documentation: https://github.com/linux-audit/audit-documentation
+
+- Splunk Enterprise Documentation: https://docs.splunk.com/Documentation/Splunk
+
+- Splunk Universal Forwarder Documentation: https://docs.splunk.com/Documentation/Forwarder
+
+- Linux Audit Documentation: https://github.com/linux-audit/audit-documentation
 

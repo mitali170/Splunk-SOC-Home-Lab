@@ -1,36 +1,36 @@
-\# Splunk Index Configuration
+# Splunk Index Configuration
 
 
 
-\## Index Name
+## Index Name
 
-soc\_lab
+soc_lab
 
 
 
-\## Index Type
+## Index Type
 
 Events
 
 
 
-\## Purpose
+## Purpose
 
 Dedicated index for security monitoring and threat detection.
 
 
 
-\## Planned Data Sources
+## Planned Data Sources
 
-\- Windows Security Events
+- Windows Security Events
 
-\- Linux Authentication Logs
+- Linux Authentication Logs
 
-\- Synthetic Authentication Events
+- Synthetic Authentication Events
 
 
 
-\## Status
+## Status
 
 Index created successfully in Splunk Enterprise.
 
