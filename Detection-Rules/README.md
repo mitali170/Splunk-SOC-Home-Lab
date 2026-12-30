@@ -42,3 +42,14 @@
 - **SPL File:** `windows-suspicious-command-line.spl`
 - **Security relevance:** Helps investigate suspicious process execution and potentially malicious command-line activity.
 - **Note:** Keyword matches are investigation indicators and do not independently confirm malicious activity.
+
+### 26. Windows Suspicious PowerShell Activity
+
+- **Source:** Windows PowerShell Operational Logs
+- **Event ID:** 4104
+- **Purpose:** Identifies potentially suspicious PowerShell script patterns involving dynamic expression execution, assembly loading, Defender configuration changes and AMSI-related indicators.
+- **Fields:** Timestamp, host, event ID, detection reason and script content.
+- **Status:** Query successfully executed; zero matching events in the current dataset.
+- **SPL File:** `windows-suspicious-powershell-activity.spl`
+- **Security relevance:** Helps investigate potentially suspicious PowerShell execution and security-control modifications.
+- **Note:** Indicators are keyword-based and do not independently establish malicious activity.
