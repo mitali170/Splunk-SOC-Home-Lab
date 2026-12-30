@@ -1,7 +1,3 @@
 index=soc_lab sourcetype="WinEventLog:Security" EventCode=4672
-| eval privileged_account=mvindex(Account_Name,0)
-| stats count AS privileged_logon_events
-        values(Account_Domain) AS account_domains
-        values(Logon_ID) AS logon_ids
-        BY host privileged_account
-| sort - privileged_logon_events
+| table _time host EventCode Account_Name Account_Domain Message _raw
+| sort - _time

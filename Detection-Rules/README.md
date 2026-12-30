@@ -1,9 +1,10 @@
-### 21. Windows User Account Lifecycle Monitoring
+### 22. Windows Special Privileges Assigned
 
 - **Source:** Windows Security Event Log
-- **Event IDs:** 4720, 4722, 4725, 4726
-- **Purpose:** Monitors Windows user account creation, enabling, disabling and deletion.
-- **Fields:** Timestamp, host, event ID, activity, account and event message.
-- **Status:** Successfully validated with three matching events.
-- **SPL File:** `windows-user-account-lifecycle.spl`
-- **Security relevance:** Helps identify unauthorized account creation, privilege changes and account removal.
+- **Event ID:** 4672
+- **Purpose:** Monitors logon sessions receiving special privileges.
+- **Fields:** Timestamp, host, account, domain, privilege information and event message.
+- **Status:** Successfully validated with 488 matching events.
+- **SPL File:** `windows-privileged-logon.spl`
+- **Security relevance:** Helps investigate unexpected privileged logons and potential privilege misuse.
+- **Note:** SYSTEM and legitimate administrative accounts commonly generate this event.
