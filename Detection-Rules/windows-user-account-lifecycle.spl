@@ -1,0 +1,9 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode IN (4720,4722,4725,4726)
+| eval account_activity=case(
+    EventCode=4720,"User account created",
+    EventCode=4722,"User account enabled",
+    EventCode=4725,"User account disabled",
+    EventCode=4726,"User account deleted"
+)
+| table _time host EventCode account_activity Account_Name Account_Domain Message _raw
+| sort - _time
