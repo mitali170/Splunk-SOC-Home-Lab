@@ -1,4 +1,4 @@
-### 22. Windows Special Privileges Assigned
+### 1. Windows Special Privileges Assigned
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4672
@@ -8,7 +8,7 @@
 - **SPL File:** `windows-privileged-logon.spl`
 - **Security relevance:** Helps investigate unexpected privileged logons and potential privilege misuse.
 - **Note:** SYSTEM and legitimate administrative accounts commonly generate this event.
-### 23. Linux Suspicious Process Execution
+### 2. Linux Suspicious Process Execution
 
 - **Source:** Linux Audit Logs
 - **Event Type:** EXECVE
@@ -20,7 +20,7 @@
 - **Security relevance:** Helps investigate potentially suspicious command-line network activity.
 - **Note:** URL-based execution is an investigation signal, not proof of malicious activity.
 
-### 24. Windows PowerShell Download Activity
+### 3. Windows PowerShell Download Activity
 
 - **Source:** Windows PowerShell Operational Logs
 - **Event ID:** 4104
@@ -32,7 +32,7 @@
 - **Security relevance:** Helps investigate potentially suspicious PowerShell download activity.
 - **Note:** Keyword matches do not establish that a network request or download succeeded.
 
-### 25. Windows Suspicious Command-Line Activity
+### 4. Windows Suspicious Command-Line Activity
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4688
@@ -43,7 +43,7 @@
 - **Security relevance:** Helps investigate suspicious process execution and potentially malicious command-line activity.
 - **Note:** Keyword matches are investigation indicators and do not independently confirm malicious activity.
 
-### 26. Windows Suspicious PowerShell Activity
+### 5. Windows Suspicious PowerShell Activity
 
 - **Source:** Windows PowerShell Operational Logs
 - **Event ID:** 4104
@@ -54,7 +54,7 @@
 - **Security relevance:** Helps investigate potentially suspicious PowerShell execution and security-control modifications.
 - **Note:** Indicators are keyword-based and do not independently establish malicious activity.
 
-### 27. Linux Authentication Brute Force
+### 6. Linux Authentication Brute Force
 
 - **Source:** Synthetic Linux authentication log
 - **Sourcetype:** `soc:auth_demo`
@@ -64,7 +64,7 @@
 - **SPL File:** `brute-force.spl`
 - **Security relevance:** Demonstrates basic brute-force detection logic.
 
-### 28. Linux SSH Brute Force
+### 7. Linux SSH Brute Force
 
 - **Source:** Linux SSH authentication logs
 - **Sourcetype:** `linux:ssh:auth`
@@ -75,7 +75,7 @@
 - **Security relevance:** Helps investigate repeated SSH authentication failures.
 - **Note:** Uses fixed five-minute buckets, not a rolling window. The current extraction pattern supports IPv4 addresses.
 
-### 29. Windows Account Lockout
+### 8. Windows Account Lockout
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4740
@@ -85,7 +85,7 @@
 - **SPL File:** `windows-account-lockout.spl`
 - **Security relevance:** Helps investigate repeated authentication failures and potential account abuse.
 
-### 30. Windows Audit Policy Change
+### 9. Windows Audit Policy Change
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4719
@@ -95,7 +95,7 @@
 - **SPL File:** `windows-audit-policy-change.spl`
 - **Security relevance:** Helps investigate unexpected changes to security auditing configuration.
 
-### 31. Windows Brute Force Detection
+### 10. Windows Brute Force Detection
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4625
@@ -106,7 +106,7 @@
 - **Security relevance:** Helps investigate repeated Windows authentication failures.
 - **Note:** Uses fixed five-minute buckets.
 
-### 32. Windows Failed Logon Investigation
+### 11. Windows Failed Logon Investigation
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4625
@@ -116,7 +116,7 @@
 - **SPL File:** `windows-failed-logon.spl`
 - **Security relevance:** Provides context for investigating unsuccessful authentication attempts.
 
-### 33. Windows Local Group Membership Change
+### 12. Windows Local Group Membership Change
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4732
@@ -126,7 +126,7 @@
 - **SPL File:** `windows-group-membership-change.spl`
 - **Security relevance:** Helps investigate unexpected additions to privileged or sensitive local groups.
 
-### 34. Windows PowerShell Script Block Logging
+### 13. Windows PowerShell Script Block Logging
 
 - **Source:** Windows PowerShell Operational Logs
 - **Event ID:** 4104
@@ -136,7 +136,7 @@
 - **SPL File:** `windows-powershell-script-block.spl`
 - **Security relevance:** Provides visibility into PowerShell scripts for security investigations.
 
-### 35. Windows Process Creation Monitoring
+### 14. Windows Process Creation Monitoring
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4688
@@ -146,7 +146,7 @@
 - **SPL File:** `windows-process-creation.spl`
 - **Security relevance:** Helps investigate unusual process execution and parent-child process relationships.
 
-### 36. Windows Security Group Membership Changes
+### 15. Windows Security Group Membership Changes
 
 - **Source:** Windows Security Event Log
 - **Event IDs:** 4728, 4732, 4756
@@ -156,7 +156,7 @@
 - **SPL File:** `windows-security-group-membership-change.spl`
 - **Security relevance:** Helps investigate unexpected security group membership changes.
 
-### 37. Windows Security Log Cleared
+### 16. Windows Security Log Cleared
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 1102
@@ -166,7 +166,7 @@
 - **SPL File:** `windows-security-log-cleared.spl`
 - **Security relevance:** Helps investigate possible attempts to remove security audit evidence.
 
-### 38. Windows Suspicious Process Execution
+### 17. Windows Suspicious Process Execution
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4688
@@ -177,7 +177,7 @@
 - **Security relevance:** Helps investigate potentially unusual process execution.
 - **Note:** These processes also have legitimate administrative uses.
 
-### 39. Windows User Account Creation
+### 18. Windows User Account Creation
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4720
@@ -187,7 +187,7 @@
 - **SPL File:** `windows-user-account-creation.spl`
 - **Security relevance:** Helps investigate unexpected account creation.
 
-### 40. Windows User Account Deletion
+### 19. Windows User Account Deletion
 
 - **Source:** Windows Security Event Log
 - **Event ID:** 4726
@@ -197,7 +197,7 @@
 - **SPL File:** `windows-user-account-deletion.spl`
 - **Security relevance:** Helps investigate unexpected account deletion.
 
-### 41. Windows User Account Lifecycle
+### 20. Windows User Account Lifecycle
 
 - **Source:** Windows Security Event Log
 - **Event IDs:** 4720, 4722, 4725, 4726
