@@ -1,14 +1,13 @@
-\# IR-003: Windows Group Membership Change
+## IR-003: Windows Group Membership Change
 
 
 
-\## 1. Incident Overview
+## 1. Incident Overview
 
 
 
 | Field | Details |
 
-|---|---|
 
 | Incident ID | IR-003 |
 
@@ -30,7 +29,8 @@
 
 
 
-\## 2. Detection Summary
+
+## 2. Detection Summary
 
 
 
@@ -42,7 +42,8 @@ The event was detected through Splunk monitoring of Windows Security logs stored
 
 
 
-\## 3. Observed Evidence
+
+## 3. Observed Evidence
 
 
 
@@ -64,7 +65,8 @@ The member account name was not populated in the extracted event fields.
 
 
 
-\## 4. Splunk Detection Query
+
+## 4. Splunk Detection Query
 
 
 
@@ -80,7 +82,8 @@ index=soc\_lab sourcetype="WinEventLog:Security" EventCode=4732
 
 
 
-\## 5. Investigation
+
+## 5. Investigation
 
 
 
@@ -96,7 +99,8 @@ The event was reviewed using the raw Windows Security event data to identify the
 
 
 
-\## 6. Security Impact
+
+## 6. Security Impact
 
 
 
@@ -108,7 +112,8 @@ This event alone does not establish malicious activity. The target group's privi
 
 
 
-\## 7. Recommended Response
+
+## 7. Recommended Response
 
 
 
@@ -124,7 +129,8 @@ This event alone does not establish malicious activity. The target group's privi
 
 
 
-\## 8. Conclusion
+
+## 8. Conclusion
 
 
 
