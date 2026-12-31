@@ -20,7 +20,6 @@ The lab collects security telemetry from Linux and Windows systems, centralizes 
 
 | Component | Description |
 
-|---|---|
 
 | Host Operating System | Windows 11 |
 
@@ -54,7 +53,6 @@ The following NAT port-forwarding rules provide connectivity between the Windows
 
 | Host Address | Host Port | Guest Port | Purpose |
 
-|---|---:|---:|---|
 
 | 127.0.0.1 | 8000 | 8000 | Splunk Web |
 
@@ -130,19 +128,19 @@ Important monitored event IDs include:
 
 
 
-- 4625 â€“ Failed logon.
+- 4625: Failed logon.
 
-- 4672 â€“ Special privileges assigned.
+- 4672: Special privileges assigned.
 
-- 4688 â€“ Process creation.
+- 4688: Process creation.
 
-- 4720 â€“ User account creation.
+- 4720: User account creation.
 
-- 4726 â€“ User account deletion.
+- 4726: User account deletion.
 
-- 4732 â€“ Security group membership change.
+- 4732: Security group membership change.
 
-- 4104 â€“ PowerShell script block logging.
+- 4104: PowerShell script block logging.
 
 
 
