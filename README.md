@@ -134,25 +134,25 @@ See the [Incident Reports](Incident-Reports/README.md) directory for investigati
 ```text
 Splunk-SOC-Home-Lab/
 |-- Architecture/
-|   `-- architecture.md
+|   -- architecture.md
 |-- Configuration/
 |   |-- index-configuration.md
-|   `-- inputs.conf
+|   -- inputs.conf
 |-- Detection-Rules/
 |   |-- 20 SPL detection files
-|   `-- README.md
+|   -- README.md
 |-- Incident-Reports/
 |   |-- IR-001-Windows-Failed-Logon.md
 |   |-- IR-002-Suspicious-PowerShell-Activity.md
 |   |-- IR-003-Windows-Group-Membership-Change.md
-|   `-- README.md
+|   -- README.md
 |-- Installation/
-|   `-- installation-guide.md
+|   -- installation-guide.md
 |-- Screenshots/
-|   `-- Dashboard/
+|   -- Dashboard/
 |       |-- SOC-Dashboard-Overview.png
-|       `-- SOC-Dashboard-Alerts.png
-`-- README.md```
+|       -- SOC-Dashboard-Alerts.png
+-- README.md
 
 ## Installation and Setup
 
