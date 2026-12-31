@@ -24,7 +24,6 @@ The lab collects and analyzes Linux and Windows security telemetry using Splunk.
 
 | Component | Configuration |
 
-|---|---|
 
 | Host OS | Windows 11 |
 
@@ -52,7 +51,6 @@ VirtualBox NAT port forwarding:
 
 | Host Port | Guest Port | Purpose |
 
-|---|---|---|
 
 | 8000 | 8000 | Splunk Web |
 
