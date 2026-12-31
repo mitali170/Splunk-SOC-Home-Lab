@@ -1,14 +1,13 @@
-\# IR-001: Windows Failed Logon Investigation
+## IR-001: Windows Failed Logon Investigation
 
 
 
-\## Incident Overview
+## Incident Overview
 
 
 
 | Field | Details |
 
-|---|---|
 
 | Incident ID | IR-001 |
 
@@ -26,7 +25,7 @@
 
 
 
-\## Observed Evidence
+## Observed Evidence
 
 
 
@@ -50,7 +49,8 @@ The displayed event details include:
 
 
 
-\## Splunk Detection Query
+
+## Splunk Detection Query
 
 
 
@@ -70,7 +70,8 @@ index=soc\_lab sourcetype="WinEventLog:Security" EventCode=4625
 
 
 
-\## Investigation and Analysis
+
+## Investigation and Analysis
 
 
 
@@ -86,7 +87,8 @@ Possible explanations include an incorrect password or an unsuccessful local sig
 
 
 
-\## Impact Assessment
+
+## Impact Assessment
 
 
 
@@ -94,7 +96,8 @@ No successful unauthorized access has been established from the available eviden
 
 
 
-\## Recommended Actions
+
+## Recommended Actions
 
 
 
@@ -110,7 +113,8 @@ No successful unauthorized access has been established from the available eviden
 
 
 
-\## Conclusion
+
+## Conclusion
 
 
 
@@ -118,7 +122,8 @@ The event is documented as a low-severity authentication anomaly. There is insuf
 
 
 
-\## Evidence Limitations
+
+## Evidence Limitations
 
 
 
