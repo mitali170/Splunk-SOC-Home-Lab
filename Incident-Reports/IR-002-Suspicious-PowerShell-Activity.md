@@ -1,14 +1,13 @@
-\# IR-002: Suspicious PowerShell Activity Investigation
+## IR-002: Suspicious PowerShell Activity Investigation
 
 
 
-\## Incident Overview
+## Incident Overview
 
 
 
 | Field | Details |
 
-|---|---|
 
 | Incident ID | IR-002 |
 
@@ -26,7 +25,8 @@
 
 
 
-\## Observed Evidence
+
+## Observed Evidence
 
 
 
@@ -52,7 +52,8 @@ The search also matched the terms `Invoke-WebRequest` and `EncodedCommand`. The 
 
 
 
-\## Splunk Detection Query
+
+## Splunk Detection Query
 
 
 
@@ -74,7 +75,8 @@ index=soc\_lab sourcetype="WinEventLog:Microsoft-Windows-PowerShell/Operational"
 
 
 
-\## Investigation and Analysis
+
+## Investigation and Analysis
 
 
 
@@ -94,7 +96,8 @@ The visible test string was generated using a controlled `Write-Output` command.
 
 
 
-\## Impact Assessment
+
+## Impact Assessment
 
 
 
@@ -102,7 +105,8 @@ No confirmed compromise, unauthorized download or malicious payload execution ha
 
 
 
-\## Recommended Actions
+
+## Recommended Actions
 
 
 
@@ -118,7 +122,8 @@ No confirmed compromise, unauthorized download or malicious payload execution ha
 
 
 
-\## Conclusion
+
+## Conclusion
 
 
 
@@ -130,7 +135,8 @@ The incident is documented as a suspicious-pattern detection exercise, not a con
 
 
 
-\## Evidence Limitations
+
+## Evidence Limitations
 
 
 
